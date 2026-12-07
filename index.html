@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DRAFT DUEL — Outdraft Your Rival</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='6' width='10' height='20' rx='2' fill='%2322d3ee'/%3E%3Crect x='18' y='6' width='10' height='20' rx='2' fill='%23ff6b35'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="fx" width="960" height="640"></canvas>
+
+      <!-- HUD -->
+      <div id="hud" class="hidden">
+        <div id="hud-top">
+          <div id="round-wrap"><span id="round">ROUND 1/5</span></div>
+          <div id="clock-wrap"><span class="hud-label">PICK IN</span><span id="clock-num">15</span><div id="clock-bar"><div id="clock-fill"></div></div></div>
+          <div id="score-wrap"><span class="hud-label">YOU</span><span id="score">0</span></div>
+          <div id="score-wrap"><span class="hud-label">RIVAL</span><span id="rival-score">0</span></div>
+        </div>
+      </div>
+
+      <!-- Draft screen -->
+      <div id="draft" class="screen hidden">
+        <div id="rival-row">
+          <span class="row-label">RIVAL PICKS</span>
+          <div id="rival-pick"></div>
+        </div>
+        <div id="trio-label">YOUR PICK — click a card, or press 1 / 2 / 3</div>
+        <div id="trio"></div>
+        <div id="last-pick"></div>
+        <div id="teams">
+          <div class="team"><span class="row-label">YOUR TEAM</span><div id="my-team" class="chips"></div></div>
+          <div class="team"><span class="row-label">RIVAL TEAM</span><div id="rival-team" class="chips"></div></div>
+        </div>
+      </div>
+
+      <!-- Duel screen -->
+      <div id="duel" class="screen hidden">
+        <h2>DUEL!</h2>
+        <p class="tagline">Five lanes. One winner.</p>
+        <div id="lanes"></div>
+        <div id="duel-totals"><span>YOU <b id="duel-you">0</b></span><span>RIVAL <b id="duel-rival">0</b></span></div>
+      </div>
+
+      <!-- Start menu -->
+      <div id="menu" class="overlay">
+        <h1>DRAFT DUEL</h1>
+        <p class="tagline">Five rounds. One rival. Outdraft them — then win the lanes.</p>
+        <div class="howto">
+          <p>Each round the rival picks first. Then <b>YOU pick 1 of 3 champions</b> — click a card or press <b>1 / 2 / 3</b> — before the <b>12-second shot clock</b> runs out. Timeout is a random auto-pick, −5 pts.</p>
+          <p>Score per pick: <b>power</b> + <b>+15</b> first time a role is covered + <b>+8</b> per teammate sharing your synergy tag + <b>+12</b> when your element counters the rival's pick − <b>10</b> for a duplicate role.</p>
+          <p>Elements counter each other: <b class="el-ember">Ember</b> &gt; <b class="el-thorn">Thorn</b> &gt; <b class="el-tide">Tide</b> &gt; <b class="el-volt">Volt</b> &gt; <b class="el-ember">Ember</b>.</p>
+          <p>After 5 rounds the <b>duel resolves lane by lane</b> — higher team total wins, +150 bonus. Later rounds the rival drafts smarter and the trios get closer.</p>
+        </div>
+        <button id="start-btn">▶ START DUEL</button>
+        <div id="menu-top5" class="top5"></div>
+      </div>
+
+      <!-- End screen -->
+      <div id="end" class="overlay hidden">
+        <h1 id="end-title">VICTORY!</h1>
+        <p id="end-reason"></p>
+        <div id="end-grade"></div>
+        <div id="end-breakdown"></div>
+        <div id="share-box">
+          <div id="share-text"></div>
+          <button id="copy-btn">COPY RESULT</button>
+          <span id="copied-msg" class="hidden">Copied!</span>
+        </div>
+        <div id="initials-row" class="hidden">
+          <label for="initials">TOP 5! Enter initials:</label>
+          <input id="initials" maxlength="3" value="ACE" />
+          <button id="save-score-btn">SAVE</button>
+        </div>
+        <div id="end-top5" class="top5"></div>
+        <button id="restart-btn">↻ PLAY AGAIN</button>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
