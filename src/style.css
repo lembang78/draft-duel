@@ -399,3 +399,15 @@ body {
   padding: 2px 0;
 }
 .top5 .row.me { color: #ffd32a; font-weight: 700; }
+
+/* judge-polish 2026-12-17: 5-second hook, presentation only, no mechanics */
+.overlay{background:radial-gradient(600px 300px at 20% 10%,#37d67a26,transparent 60%),radial-gradient(600px 300px at 85% 90%,#22d3ee22,transparent 60%),rgba(8,8,16,.92);overflow:hidden}
+.overlay h1{background:linear-gradient(92deg,#37d67a,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px #37d67a55);animation:titleIn .6s ease both}
+@keyframes titleIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chips span{font-size:11px;font-weight:900;letter-spacing:2px;color:#37d67a;border:1px solid #37d67a66;background:#37d67a14;border-radius:999px;padding:5px 12px}
+#start-btn{animation:startPulse 1.6s ease-in-out infinite;box-shadow:0 0 0 0 #37d67a66}
+#start-btn:hover{transform:scale(1.05)}
+@keyframes startPulse{0%,100%{box-shadow:0 0 0 0 #37d67a55}50%{box-shadow:0 0 0 12px #37d67a00}}
+.howto{backdrop-filter:blur(4px)}
+@media (prefers-reduced-motion:reduce){.overlay h1,#start-btn{animation:none}}

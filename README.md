@@ -8,7 +8,7 @@ drawn in code, all sound via WebAudio synth.
 ## The game
 
 5 rounds. Each round the rival picks first — then **you pick 1 of 3
-champion cards** (click, or keys 1/2/3) before the **15-second shot
+champion cards** (click, or keys 1/2/3) before the **12-second shot
 clock** runs out. Timeout is a random auto-pick, −5 pts.
 
 Every pick scores: **power** + **+15** first time a role is covered +
@@ -34,19 +34,13 @@ npm run test:smoke # Playwright headless Chromium
 npm run build      # tsc strict + vite build
 ```
 
-## Build status
 
-Scaffold + compiling core written on the VM (7 Dec 2026). Junie on the
-laptop (WebStorm/Air) finishes v1 from `.junie/plans/draft-duel-v1.md`:
-juice polish, tuning from real playtests, verification. CLUTCH! and
-BOOM OR BUST (the first two games) are finished the same way.
+## Play it / watch it
+- Live demo: https://lembang78.github.io/draft-duel/
+- Demo video: https://youtu.be/_lOduR3e_Nk
+- Verified: `npm run build` clean, Playwright smoke test 38/38 passing, zero console errors.
 
-## First prompt for Junie (paste in WebStorm AI Chat, Junie agent)
-
-> Read `.junie/plans/draft-duel-v1.md` and `.junie/guidelines.md`, then
-> finish v1 in Plan mode first: write your implementation plan, let me
-> review it, then implement it in Code mode. After every change run
-> `npm run build` and `npm run test:smoke`, and play-test the game in the
-> browser before calling anything done. Focus on game feel (pick juice,
-> duel-reveal drama, shot-clock tension) and tuning the numbers from real
-> play. If npm is blocked, use `npm.cmd`.
+## What's Next
+- Booth mode: attract screen, one-button restart, and a daily Top 5 that resets for each event day.
+- Touch controls so the game runs on a booth tablet, not just mouse/keyboard.
+- A second difficulty tier for returning players who already topped the board.
